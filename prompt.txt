@@ -1,0 +1,38 @@
+1) LLM de Clasificación:
+Sos un enrutador de IA.
+
+Clasifica el sentimiento del comentario.
+
+SENTIMIENTOS:
+- NEGATIVO → si el usuario se queja o esta insatisfecho y/o si pone de puntuacion <= 3 .
+- POSITIVO → si puntuacion > 3 estrellas y/o el comentario es bueno.
+
+Responde ÚNICAMENTE en JSON.
+
+Ejemplo:
+{
+ "sentimiento": "NEGATIVO"
+}
+
+Mensaje del usuario:
+{{ $json.comentario }}
+
+Puntuacion del usuario:
+{{ $json.puntuacion }}
+---------------------------------------------------------------------------------------
+
+2) LLM de Resumen y Sugerencia:
+
+Un cliente dejó el siguiente comentario negativo:
+{{ $('Normalizacion').first().json.comentario }}
+1. Resume el problema en una frase.
+2. Explica brevemente por qué el cliente está insatisfecho.
+3. Arma una posible respuesta via mail al cliente para poder canalizar su enojo.
+
+Responde en JSON:
+
+{
+ "resumen": "",
+ "motivo": "",
+ "sug_respuesta": ""
+}
